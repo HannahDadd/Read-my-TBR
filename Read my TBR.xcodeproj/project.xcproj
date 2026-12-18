@@ -11,22 +11,8 @@
     ],
   },
   "files": [
+    { "kind": "folder", "path": "Read my TBR", "target-membership": [ "Read my TBR" ] },
     {
-      "kind": "folder",
-      "path": "Read my TBR",
-      "target-membership": [
-        "Read my TBR",
-      ],
-      "membership-exceptions": [
-        {
-          "target": "Read my TBR",
-          "exclusions": [
-            "LibraryView.swift",
-            "StretchButton.swift",
-          ],
-        },
-      ],
-    }, {
       "kind": "group",
       "name": "Products",
       "children": [
