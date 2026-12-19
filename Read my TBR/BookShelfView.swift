@@ -33,14 +33,13 @@ struct BookshelfView: View {
                             VStack(spacing: 0) {
                                 HStack(alignment: .bottom, spacing: 4) {
                                     ForEach(bookRange(for: shelf), id: \.self) { index in
-                                        bookView(at: index)
+                                        BookView(title: books[index], bookHeight: bookHeights[index], index: index)
                                     }
                                     
                                     Spacer(minLength: 0)
                                 }
                                 .frame(height: maxBookSize, alignment: .bottom)
                                 
-                                // Shelf plank
                                 Rectangle()
                                     .fill(Color.brown)
                                     .frame(height: 6)
@@ -58,15 +57,18 @@ struct BookshelfView: View {
                     }
                 }
             }
+            .sheet(isPresented: $shouldPresentSheet) {
+                print("Sheet dismissed!")
+            } content: {
+                AddArticleView()
+            }
         }
     }
     
-    // Number of shelves
     private var shelfCount: Int {
         max(1, Int(ceil(Double(books.count) / 8.0)))
     }
     
-    // Books assigned to each shelf
     private func bookRange(for shelf: Int) -> Range<Int> {
         let start = shelf * 8
         let end = min(start + 8, books.count)
