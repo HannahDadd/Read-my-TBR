@@ -10,8 +10,13 @@ import SwiftUI
 struct AddBookView: View {
     
     var body : some View {
-        VStack {
-            
+        VStack(spacing: 30) {
+            Text("Add a Book!")
+                .font(Font.custom("DynaPuff-Regular", size: 34, relativeTo: .title))
+                .padding(.bottom, 16)
+            StretchedButton(text: "Add", action: {
+            })
         }
+        .padding()
     }
 }

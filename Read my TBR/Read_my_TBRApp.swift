@@ -11,7 +11,7 @@ import SwiftUI
 struct Read_my_TBRApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            BookshelfView()
         }
     }
 }
